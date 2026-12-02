@@ -23,11 +23,20 @@ interactively).
 | **0 Bootstrap** | Reads CLAUDE.md, detects language / build command / test presence, writes `conductor/tech-stack.md` |
 | **1 JIRA** *(optional)* | If JIRA is configured: links to an existing ticket, creates a new one, or looks up a key you provide. Skipped entirely when JIRA is not configured. |
 | **2 Brainstorm** | Explores the codebase, proposes 2–3 approaches with trade-offs, agrees direction with you |
+| **2b Verify the problem** | Before any approach: finds the original report (not a generated summary), asks you to restate the problem in your own words, and for bugs reproduces it, preferably as a failing test. Not reproduced means stop and decide; skipping is allowed but shows up in the PR |
 | **3 Planning** | Opus subagent writes a detailed plan to `.claude/plans/` covering approach, tests, and PR description |
 | **4 Implementation** | Sonnet subagent implements the plan (writes failing tests first when a test suite exists), runs the build — up to 3 fix-and-retry cycles |
 | **5 Security Review** | Conditional: spawns a security agent if the diff touches HTTP calls, secrets, shell construction, or untrusted data parsing |
 | **6 Quality Gate** | Runs `/simplify` then `/review`, applies fixes, confirms build is still green |
 | **7 Commit & PR** | You approve the diff, then the skill commits, opens the PR via `gh`, and monitors CI + review threads |
+
+## Why the verify phase
+
+AI makes it cheap to pass a problem along: a bot summarises the support case, another writes the
+ticket, another guesses the root cause, an agent implements it, a bot reviews it. Each step can
+add assumptions, and nobody has to check the result against what the reporter actually said.
+Phase 2b puts the check back at the start: the original words, a human who has read and restated
+them, and a reproduction. A fix that never reproduced the problem cannot show that it fixed it.
 
 ## Two run modes
 

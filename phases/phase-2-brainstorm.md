@@ -10,10 +10,16 @@ Read the most relevant code to form a grounded view:
 - Explore files and modules most likely involved based on `$ARGUMENTS`.
 - If `$JIRA_KEY` is set, read the full comment thread — not just the description. Extract any referenced tickets, prior fix attempts, expert hypotheses, or statements like "this is actually in layer X". These are often the most valuable context and save significant misdirection.
 
+### 1b. Verify the problem
+
+Run [phase-2b-verify.md](phase-2b-verify.md): find the original report, have the user restate
+it in their own words, and for bugs reproduce it. Use its results below.
+
 ### 2. Present analysis
 
 ```
-PROBLEM: <one sentence restatement>
+PROBLEM: <one sentence restatement, consistent with USER_RESTATEMENT>
+REPRO:   <REPRO_STATUS; for bugs, the reproduction and where it fails>
 AREA:    <files/modules most likely involved>
 
 FIX LAYER: <the specific component/layer where the bug originates AND where the fix must land>
@@ -26,7 +32,9 @@ B) <name> — <one sentence trade-off>
 C) <name> — <optional third if genuinely distinct>
 ```
 
-> **Hard check:** Every approach must target the `FIX LAYER` identified above. If an approach
+> **Hard check:** For bugs, `FIX LAYER` must match where the reproduction fails; a root cause
+> claimed by a ticket or another tool is a hypothesis until the reproduction supports it.
+> Every approach must target the `FIX LAYER` identified above. If an approach
 > touches a different layer, drop it or flag the mismatch explicitly before the user decides.
 
 ### 3. Discuss

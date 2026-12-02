@@ -49,6 +49,10 @@ Sanitise each extracted line before use:
 - Strip `[skip ci]` or `[ci skip]` (case-insensitive)
 - Strip any `"` characters to prevent shell-quoting escape in the `gh` command
 
+Apply the same sanitising to `REPORT_SOURCE` and `USER_RESTATEMENT`. If `REPRO_STATUS` is
+anything other than `reproduced` for a bug, or the restatement was skipped, start `PR_BODY`
+with a line `> ⚠️ Problem not verified: <what was skipped>` so a reviewer sees it first.
+
 Compose `PR_BODY`:
 ```
 ## What changed
@@ -56,6 +60,11 @@ Compose `PR_BODY`:
 
 ## Why
 <1–2 sentence summary of ## Context>
+
+## Problem verification
+- Original report: <REPORT_SOURCE; or "unavailable">
+- Restated by the developer: <USER_RESTATEMENT; or "skipped">
+- Reproduction (bugs): <REPRO_STATUS; the reproduction test or steps>
 
 ## Test plan
 <## Tests content>
