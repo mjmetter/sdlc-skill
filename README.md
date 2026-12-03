@@ -5,6 +5,8 @@ ticket) to a merged pull request — using model-optimised agents at each phase.
 
 > Extracted from internal work at Bloomreach and published with permission; history squashed for confidentiality.
 
+Why it exists and how it worked in practice: [Best practices nobody reads, or a workflow that runs them](https://michaelmetternich.com/articles/a-workflow-that-runs-best-practices/). Why the verify phase was added: [When nobody verifies anything](https://michaelmetternich.com/articles/when-nobody-verifies-anything/).
+
 ## Invoke
 
 ```
