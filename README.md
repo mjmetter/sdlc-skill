@@ -83,6 +83,12 @@ cp -R sdlc-skill ~/.claude/skills/sdlc
 
 Then invoke it with `/sdlc` in any project.
 
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Every change to a phase
+file is reviewed for what it makes the agent do. Report security problems privately, as
+described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
